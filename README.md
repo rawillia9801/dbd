@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DogBreederDocs.online
 
-## Getting Started
+Premium AI-powered legal-document and contract SaaS foundation for dog breeders, kennel operators, and puppy-placement businesses.
 
-First, run the development server:
+## What Is Included
+
+- Next.js App Router, TypeScript, Tailwind CSS
+- Public marketing pages: home, features, pricing, demo/contact, sign in, sign up
+- Protected breeder workspace scaffold: dashboard, create document, library, presets, template/state rules, brand defaults, billing, team, settings
+- Supabase Auth scaffold with password sign in, sign up, sign out, and callback route
+- Multi-tenant Supabase/Postgres migration with organizations, roles, subscriptions, branding, defaults, template engine, generated documents, versions, exports, and future signing/delivery tables
+- Modular document-template engine with state overlays, structured answers, optional clause blocks, custom text injection, and live preview
+- PDF export and editable HTML export route scaffolds
+- Stripe subscription plan scaffolding and feature-limit model
+
+## Local Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev -- -p 3001
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3001](http://localhost:3001).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Environment
 
-To learn more about Next.js, take a look at the following resources:
+Copy `.env.example` to `.env.local` and fill in Supabase and Stripe values when wiring real auth, tenant creation, storage, and subscription webhooks.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The protected `/app` routes enforce login when `NEXT_PUBLIC_SUPABASE_URL` is configured. Without Supabase env vars, the workspace remains accessible for local UI and builder development.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Database
 
-## Deploy on Vercel
+Apply `supabase/migrations/001_foundation.sql` to a Supabase project. It includes:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- UUID primary keys and timestamps
+- normalized tenant, billing, branding, document, preset, export, and future buyer/signing tables
+- row-level security policies for tenant-scoped records
+- global seed data for roles, plans, feature limits, document types, and state-rule scaffolding
