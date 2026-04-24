@@ -45,18 +45,18 @@ export default function LibraryPage() {
         </div>
       </Panel>
       <Panel className="overflow-hidden">
-        <div className="divide-y divide-white/10">
+        <div className="divide-y divide-[#e1d8ca]">
           {generatedDocuments.map((document) => (
             <div key={document.id} className="grid gap-4 p-5 xl:grid-cols-[1fr_auto] xl:items-center">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-semibold text-stone-50">{document.title}</h2>
+                  <h2 className="font-semibold text-[#263128]">{document.title}</h2>
                   <Badge>{document.status}</Badge>
                 </div>
-                <p className="mt-2 text-sm text-stone-500">
-                  {document.type} · {document.state} · version {document.version} · updated {formatDate(document.updatedAt)}
+                <p className="mt-2 text-sm text-[#6f756c]">
+                  {document.type} - {document.state} - version {document.version} - updated {formatDate(document.updatedAt)}
                 </p>
-                {document.preset ? <p className="mt-2 text-sm text-amber-200">Preset: {document.preset}</p> : null}
+                {document.preset ? <p className="mt-2 text-sm text-[#7d6445]">Preset: {document.preset}</p> : null}
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button variant="secondary">

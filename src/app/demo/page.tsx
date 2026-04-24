@@ -20,8 +20,8 @@ export default function DemoPage() {
               { icon: <MessageSquare size={18} />, text: "Review clause options and mother templates" },
               { icon: <Mail size={18} />, text: "Plan Stripe, Supabase, and buyer portal rollout" },
             ].map((item) => (
-              <div key={item.text} className="flex items-center gap-3 text-stone-300">
-                <span className="flex size-9 items-center justify-center rounded-md bg-amber-300/10 text-amber-200">{item.icon}</span>
+              <div key={item.text} className="flex items-center gap-3 text-[#556153]">
+                <span className="flex size-9 items-center justify-center rounded-md bg-[#e9e1d1] text-[#6e7d67]">{item.icon}</span>
                 {item.text}
               </div>
             ))}

@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090806;
-  --foreground: #f7f2e8;
+  --background: #eeece4;
+  --foreground: #263128;
+  --selection: rgba(121, 103, 73, 0.24);
 }
 
 @theme inline {
@@ -18,8 +19,8 @@ body {
 }
 
 ::selection {
-  background: rgba(245, 190, 87, 0.35);
-  color: #fff8e7;
+  background: var(--selection);
+  color: #1f281f;
 }
 
 @media print {

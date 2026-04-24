@@ -12,7 +12,7 @@ export default async function ProtectedAppLayout({ children }: { children: React
   }
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(140deg,#090806_0%,#14100c_48%,#070605_100%)] text-stone-100">
+    <div className="min-h-screen bg-[linear-gradient(180deg,#ece8dd_0%,#e5ebdf_46%,#ebe4d8_100%)] text-[#263128]">
       <div className="flex">
         <AppSidebar />
         <div className="min-w-0 flex-1">

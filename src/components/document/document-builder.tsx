@@ -39,15 +39,15 @@ function BlockInput({
             className={cn(
               "rounded-lg border p-4 text-left transition",
               value === option.id
-                ? "border-amber-300/60 bg-amber-300/10 shadow-[0_0_24px_rgba(245,190,87,0.12)]"
-                : "border-white/10 bg-black/20 hover:border-white/20 hover:bg-white/[0.05]",
+                ? "border-[#8a7451] bg-[#f1eadc] shadow-[0_0_24px_rgba(138,116,81,0.10)]"
+                : "border-[#d2c8b7] bg-[#fffdf8] hover:border-[#b7aa93] hover:bg-[#faf6ee]",
             )}
           >
             <span className="flex items-center justify-between gap-4">
-              <span className="font-semibold text-stone-100">{option.label}</span>
+              <span className="font-semibold text-[#2d362d]">{option.label}</span>
               {option.plan ? <Badge>{option.plan}</Badge> : null}
             </span>
-            <span className="mt-2 block text-sm leading-6 text-stone-400">{option.description}</span>
+            <span className="mt-2 block text-sm leading-6 text-[#687063]">{option.description}</span>
           </button>
         ))}
       </div>
@@ -67,11 +67,11 @@ function BlockInput({
               onClick={() => onChange(active ? selected.filter((id) => id !== option.id) : [...selected, option.id])}
               className={cn(
                 "rounded-lg border p-4 text-left transition",
-                active ? "border-amber-300/60 bg-amber-300/10" : "border-white/10 bg-black/20 hover:border-white/20",
+                active ? "border-[#8a7451] bg-[#f1eadc]" : "border-[#d2c8b7] bg-[#fffdf8] hover:border-[#b7aa93]",
               )}
             >
-              <span className="font-semibold text-stone-100">{option.label}</span>
-              <span className="mt-2 block text-sm leading-6 text-stone-400">{option.description}</span>
+              <span className="font-semibold text-[#2d362d]">{option.label}</span>
+              <span className="mt-2 block text-sm leading-6 text-[#687063]">{option.description}</span>
             </button>
           );
         })}
@@ -138,7 +138,7 @@ export function DocumentBuilder() {
   return (
     <div className="grid min-h-[calc(100vh-8rem)] gap-5 xl:grid-cols-[280px_minmax(0,1fr)_480px]">
       <Panel className="p-4">
-        <div className="flex items-center gap-2 text-amber-200">
+        <div className="flex items-center gap-2 text-[#6a7c68]">
           <Sparkles size={17} />
           <p className="text-sm font-semibold">Guided AI Builder</p>
         </div>
@@ -163,12 +163,12 @@ export function DocumentBuilder() {
           </div>
         </div>
         <div className="mt-6">
-          <div className="flex items-center justify-between text-xs text-stone-400">
+          <div className="flex items-center justify-between text-xs text-[#70786d]">
             <span>Completion</span>
             <span>{progress}%</span>
           </div>
-          <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full rounded-full bg-amber-300" style={{ width: `${progress}%` }} />
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#ddd6c8]">
+            <div className="h-full rounded-full bg-[#6c7c68]" style={{ width: `${progress}%` }} />
           </div>
         </div>
         <nav className="mt-6 grid gap-2">
@@ -180,12 +180,12 @@ export function DocumentBuilder() {
               className={cn(
                 "rounded-md border px-3 py-3 text-left text-sm transition",
                 activeSectionId === section.id
-                  ? "border-amber-300/50 bg-amber-300/10 text-stone-50"
-                  : "border-white/10 bg-black/20 text-stone-400 hover:text-stone-100",
+                  ? "border-[#8a7451] bg-[#f0e9db] text-[#263128]"
+                  : "border-[#d2c8b7] bg-[#fffdf8] text-[#6b7467] hover:text-[#263128]",
               )}
             >
               <span className="flex items-center gap-2">
-                {section.required ? <CheckCircle2 size={15} className="text-amber-200" /> : <FileText size={15} />}
+                {section.required ? <CheckCircle2 size={15} className="text-[#7d6445]" /> : <FileText size={15} />}
                 {section.title}
               </span>
             </button>
@@ -194,12 +194,12 @@ export function DocumentBuilder() {
       </Panel>
 
       <Panel className="flex flex-col overflow-hidden">
-        <div className="border-b border-white/10 p-5">
+        <div className="border-b border-[#d3c9b8] p-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <Badge>{template.category}</Badge>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-stone-50">{activeSection.title}</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-400">{activeSection.description}</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#263128]">{activeSection.title}</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#687063]">{activeSection.description}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Button variant="secondary" onClick={saveEditableVersion}>
@@ -219,26 +219,26 @@ export function DocumentBuilder() {
         </div>
         <div className="flex-1 space-y-5 overflow-auto p-5">
           {activeSection.clauseBlocks.map((block) => (
-            <div key={block.id} className="rounded-lg border border-white/10 bg-black/20 p-5">
+            <div key={block.id} className="rounded-lg border border-[#d2c8b7] bg-[#fffdf8] p-5">
               <div className="mb-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-semibold text-stone-50">{block.prompt}</h3>
-                  {block.required ? <Badge>Required</Badge> : <Badge className="border-white/10 bg-white/[0.04] text-stone-300">Optional</Badge>}
+                  <h3 className="font-semibold text-[#263128]">{block.prompt}</h3>
+                  {block.required ? <Badge>Required</Badge> : <Badge className="border-[#d6c9b3] bg-[#faf5eb] text-[#72654e]">Optional</Badge>}
                 </div>
-                {block.helperText ? <p className="mt-2 text-sm leading-6 text-stone-400">{block.helperText}</p> : null}
+                {block.helperText ? <p className="mt-2 text-sm leading-6 text-[#687063]">{block.helperText}</p> : null}
               </div>
               <BlockInput block={block} value={answers[block.id]} onChange={(value) => updateAnswer(block.id, value)} />
             </div>
           ))}
-          <div className="rounded-lg border border-amber-300/20 bg-amber-300/10 p-5">
-            <p className="text-sm font-semibold text-amber-100">Assistant guidance</p>
-            <p className="mt-2 text-sm leading-6 text-stone-300">
+          <div className="rounded-lg border border-[#c8d2c2] bg-[#edf3ea] p-5">
+            <p className="text-sm font-semibold text-[#566853]">Assistant guidance</p>
+            <p className="mt-2 text-sm leading-6 text-[#5d675d]">
               The live preview is assembled from required sections, selected clause options, custom breeder language, and any state-aware overlay available for {state}. Final documents should be reviewed by qualified counsel before customer use.
             </p>
           </div>
           {editableHtml ? (
-            <div className="rounded-lg border border-white/10 bg-black/20 p-5">
-              <p className="text-sm font-semibold text-stone-100">Editable HTML snapshot saved</p>
+            <div className="rounded-lg border border-[#d2c8b7] bg-[#fffdf8] p-5">
+              <p className="text-sm font-semibold text-[#263128]">Editable HTML snapshot saved</p>
               <Textarea className="mt-3 min-h-48 font-mono text-xs" value={editableHtml} onChange={(event) => setEditableHtml(event.target.value)} />
             </div>
           ) : null}

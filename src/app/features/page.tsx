@@ -47,9 +47,9 @@ export default function FeaturesPage() {
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <Panel key={feature.title} className="p-6">
-              <span className="flex size-11 items-center justify-center rounded-md bg-amber-300/10 text-amber-200">{feature.icon}</span>
-              <h2 className="mt-5 text-lg font-semibold text-stone-50">{feature.title}</h2>
-              <p className="mt-3 text-sm leading-7 text-stone-400">{feature.copy}</p>
+              <span className="flex size-11 items-center justify-center rounded-md bg-[#e9e1d1] text-[#6e7d67]">{feature.icon}</span>
+              <h2 className="mt-5 text-lg font-semibold text-[#263128]">{feature.title}</h2>
+              <p className="mt-3 text-sm leading-7 text-[#667063]">{feature.copy}</p>
             </Panel>
           ))}
         </div>

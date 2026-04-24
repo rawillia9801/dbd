@@ -20,8 +20,8 @@ export default function PresetsPage() {
           <Panel key={preset.id} className="p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-lg font-semibold text-stone-50">{preset.name}</h2>
-                <p className="mt-2 text-sm text-stone-500">{preset.documentType}</p>
+                <h2 className="text-lg font-semibold text-[#263128]">{preset.name}</h2>
+                <p className="mt-2 text-sm text-[#6f756c]">{preset.documentType}</p>
               </div>
               {preset.defaultPreset ? (
                 <Badge>
@@ -30,7 +30,7 @@ export default function PresetsPage() {
                 </Badge>
               ) : null}
             </div>
-            <div className="mt-6 grid gap-2 text-sm text-stone-400">
+            <div className="mt-6 grid gap-2 text-sm text-[#667063]">
               <p>State: {preset.state}</p>
               <p>Clause selections: {preset.clauses}</p>
               <p>Updated: {formatDate(preset.updatedAt)}</p>

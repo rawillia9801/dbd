@@ -26,22 +26,22 @@ export default function DashboardPage() {
 
       <div className="grid gap-5 xl:grid-cols-[1.3fr_0.7fr]">
         <Panel className="overflow-hidden">
-          <div className="border-b border-white/10 p-5">
-            <h2 className="text-lg font-semibold text-stone-50">Recent documents</h2>
+          <div className="border-b border-[#d3c9b8] p-5">
+            <h2 className="text-lg font-semibold text-[#263128]">Recent documents</h2>
           </div>
-          <div className="divide-y divide-white/10">
+          <div className="divide-y divide-[#e1d8ca]">
             {generatedDocuments.map((document) => (
               <div key={document.id} className="grid gap-3 p-5 md:grid-cols-[1fr_auto] md:items-center">
                 <div>
-                  <p className="font-semibold text-stone-100">{document.title}</p>
-                  <p className="mt-1 text-sm text-stone-500">
-                    {document.type} · {document.state} · Version {document.version} · {formatDate(document.updatedAt)}
+                  <p className="font-semibold text-[#263128]">{document.title}</p>
+                  <p className="mt-1 text-sm text-[#6f756c]">
+                    {document.type} - {document.state} - Version {document.version} - {formatDate(document.updatedAt)}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Badge>{document.status}</Badge>
                   {document.exports.map((item) => (
-                    <Badge key={item} className="border-white/10 bg-white/[0.04] text-stone-300">
+                    <Badge key={item} className="border-[#ccd2c8] bg-[#eef3eb] text-[#536552]">
                       {item}
                     </Badge>
                   ))}
@@ -51,10 +51,10 @@ export default function DashboardPage() {
           </div>
         </Panel>
         <Panel className="p-5">
-          <h2 className="text-lg font-semibold text-stone-50">Audit highlights</h2>
+          <h2 className="text-lg font-semibold text-[#263128]">Audit highlights</h2>
           <div className="mt-5 grid gap-3">
             {auditHighlights.map((item) => (
-              <div key={item} className="rounded-md border border-white/10 bg-black/20 p-3 text-sm leading-6 text-stone-300">
+              <div key={item} className="rounded-md border border-[#d7cdbc] bg-[#fdfaf4] p-3 text-sm leading-6 text-[#5f675e]">
                 {item}
               </div>
             ))}

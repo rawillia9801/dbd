@@ -14,7 +14,7 @@ export default function BrandDefaultsPage() {
       />
       <div className="grid gap-5 xl:grid-cols-2">
         <Panel className="p-5">
-          <h2 className="text-lg font-semibold text-stone-50">Branding</h2>
+          <h2 className="text-lg font-semibold text-[#263128]">Branding</h2>
           <form className="mt-5 grid gap-4">
             <div className="grid gap-2">
               <Label>Breeder business name</Label>
@@ -40,7 +40,7 @@ export default function BrandDefaultsPage() {
           </form>
         </Panel>
         <Panel className="p-5">
-          <h2 className="text-lg font-semibold text-stone-50">Reusable policy defaults</h2>
+          <h2 className="text-lg font-semibold text-[#263128]">Reusable policy defaults</h2>
           <form className="mt-5 grid gap-4">
             <div className="grid gap-2">
               <Label>Standard guarantee default</Label>

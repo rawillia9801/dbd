@@ -13,23 +13,23 @@ export default function TemplatesPage() {
       />
       <div className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
         <Panel className="overflow-hidden">
-          <div className="border-b border-white/10 p-5">
-            <h2 className="text-lg font-semibold text-stone-50">Document templates</h2>
+          <div className="border-b border-[#d3c9b8] p-5">
+            <h2 className="text-lg font-semibold text-[#263128]">Document templates</h2>
           </div>
-          <div className="divide-y divide-white/10">
+          <div className="divide-y divide-[#e1d8ca]">
             {documentTypes.map((type) => {
               const template = templatesByType[type.key];
               return (
                 <div key={type.key} className="p-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Layers3 size={16} className="text-amber-300" />
-                    <h3 className="font-semibold text-stone-50">{type.name}</h3>
+                    <Layers3 size={16} className="text-[#6b7d68]" />
+                    <h3 className="font-semibold text-[#263128]">{type.name}</h3>
                     <Badge>{type.category}</Badge>
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-stone-400">{type.description}</p>
+                  <p className="mt-2 text-sm leading-6 text-[#667063]">{type.description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {template.sections.map((section) => (
-                      <Badge key={section.id} className="border-white/10 bg-white/[0.04] text-stone-300">
+                      <Badge key={section.id} className="border-[#ccd2c8] bg-[#eef3eb] text-[#536552]">
                         {section.title}
                       </Badge>
                     ))}
@@ -40,12 +40,12 @@ export default function TemplatesPage() {
           </div>
         </Panel>
         <Panel className="p-5">
-          <h2 className="text-lg font-semibold text-stone-50">State overlays</h2>
+          <h2 className="text-lg font-semibold text-[#263128]">State overlays</h2>
           <div className="mt-5 grid gap-4">
             {stateOverlays.map((overlay) => (
-              <div key={overlay.state} className="rounded-lg border border-white/10 bg-black/20 p-4">
-                <h3 className="font-semibold text-stone-100">{overlay.state}</h3>
-                <p className="mt-2 text-sm leading-6 text-stone-400">{overlay.notice}</p>
+              <div key={overlay.state} className="rounded-lg border border-[#d7cdbc] bg-[#fdfaf4] p-4">
+                <h3 className="font-semibold text-[#263128]">{overlay.state}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#667063]">{overlay.notice}</p>
                 <Badge className="mt-3">{overlay.clauses.length} overlay clause</Badge>
               </div>
             ))}

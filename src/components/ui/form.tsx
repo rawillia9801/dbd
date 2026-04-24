@@ -2,10 +2,10 @@ import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes 
 import { cn } from "@/lib/utils";
 
 const controlClass =
-  "min-h-11 w-full rounded-md border border-white/10 bg-black/30 px-3 py-2 text-sm text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-300/50 focus:ring-2 focus:ring-amber-300/15";
+  "min-h-11 w-full rounded-md border border-[#cdc4b3] bg-[#fffdf8] px-3 py-2 text-sm text-[#2d362d] outline-none transition placeholder:text-[#8a887f] focus:border-[#8a7451] focus:ring-2 focus:ring-[#8a7451]/15";
 
 export function Label({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <label className={cn("text-sm font-medium text-stone-200", className)}>{children}</label>;
+  return <label className={cn("text-sm font-medium text-[#3d463c]", className)}>{children}</label>;
 }
 
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {

@@ -12,7 +12,7 @@ export default function SettingsPage() {
       />
       <div className="grid gap-5 xl:grid-cols-2">
         <Panel className="p-5">
-          <h2 className="text-lg font-semibold text-stone-50">Organization profile</h2>
+          <h2 className="text-lg font-semibold text-[#263128]">Organization profile</h2>
           <form className="mt-5 grid gap-4">
             <div className="grid gap-2">
               <Label>Organization slug</Label>
@@ -26,7 +26,7 @@ export default function SettingsPage() {
           </form>
         </Panel>
         <Panel className="p-5">
-          <h2 className="text-lg font-semibold text-stone-50">Legal disclaimer presentation</h2>
+          <h2 className="text-lg font-semibold text-[#263128]">Legal disclaimer presentation</h2>
           <form className="mt-5 grid gap-4">
             <div className="grid gap-2">
               <Label>Document footer disclaimer</Label>

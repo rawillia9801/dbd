@@ -16,8 +16,8 @@ export default function BillingPage() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <Badge>Current plan</Badge>
-            <h2 className="mt-3 text-2xl font-semibold text-stone-50">{currentOrganization.plan}</h2>
-            <p className="mt-2 text-sm text-stone-400">
+            <h2 className="mt-3 text-2xl font-semibold text-[#263128]">{currentOrganization.plan}</h2>
+            <p className="mt-2 text-sm text-[#667063]">
               {currentOrganization.documentsThisMonth} of {currentOrganization.documentLimit} documents used this month.
             </p>
           </div>
@@ -29,16 +29,16 @@ export default function BillingPage() {
       </Panel>
       <div className="grid gap-4 lg:grid-cols-3">
         {plans.map((plan) => (
-          <Panel key={plan.name} className={plan.name === currentOrganization.plan ? "border-amber-300/50 p-5" : "p-5"}>
+          <Panel key={plan.name} className={plan.name === currentOrganization.plan ? "border-[#8a7451] p-5" : "p-5"}>
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-stone-50">{plan.name}</h2>
+              <h2 className="text-xl font-semibold text-[#263128]">{plan.name}</h2>
               {plan.name === currentOrganization.plan ? <Badge>Active</Badge> : null}
             </div>
-            <p className="mt-4 text-3xl font-semibold text-stone-50">{plan.price}</p>
+            <p className="mt-4 text-3xl font-semibold text-[#263128]">{plan.price}</p>
             <div className="mt-5 grid gap-3">
               {plan.limits.map((limit) => (
-                <span key={limit} className="flex items-center gap-2 text-sm text-stone-300">
-                  <CheckCircle2 size={16} className="text-amber-300" />
+                <span key={limit} className="flex items-center gap-2 text-sm text-[#556153]">
+                  <CheckCircle2 size={16} className="text-[#6b7d68]" />
                   {limit}
                 </span>
               ))}

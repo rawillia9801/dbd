@@ -15,20 +15,20 @@ export default function PricingPage() {
         />
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {plans.map((plan) => (
-            <Panel key={plan.name} className={plan.featured ? "border-amber-300/50 p-6" : "p-6"}>
+            <Panel key={plan.name} className={plan.featured ? "border-[#8a7451] p-6" : "p-6"}>
               <div className="flex items-center justify-between gap-4">
-                <h2 className="text-2xl font-semibold text-stone-50">{plan.name}</h2>
+                <h2 className="text-2xl font-semibold text-[#263128]">{plan.name}</h2>
                 {plan.featured ? <Badge>Most popular</Badge> : null}
               </div>
               <p className="mt-5">
-                <span className="text-4xl font-semibold text-stone-50">{plan.price}</span>
-                <span className="ml-2 text-sm text-stone-500">{plan.cadence}</span>
+                <span className="text-4xl font-semibold text-[#263128]">{plan.price}</span>
+                <span className="ml-2 text-sm text-[#73796f]">{plan.cadence}</span>
               </p>
-              <p className="mt-4 min-h-20 text-sm leading-7 text-stone-400">{plan.description}</p>
+              <p className="mt-4 min-h-20 text-sm leading-7 text-[#677064]">{plan.description}</p>
               <div className="mt-6 grid gap-3">
                 {plan.limits.map((limit) => (
-                  <span key={limit} className="flex items-center gap-2 text-sm text-stone-300">
-                    <CheckCircle2 size={16} className="text-amber-300" />
+                  <span key={limit} className="flex items-center gap-2 text-sm text-[#556153]">
+                    <CheckCircle2 size={16} className="text-[#6b7d68]" />
                     {limit}
                   </span>
                 ))}
