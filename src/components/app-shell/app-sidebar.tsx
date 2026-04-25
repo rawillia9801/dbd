@@ -1,19 +1,22 @@
+import Image from "next/image";
 import Link from "next/link";
-import { FileSignature, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { appNavItems } from "@/lib/constants";
 import { signOut } from "@/app/auth/actions";
 
 export function AppSidebar() {
   return (
     <aside className="hidden min-h-screen w-72 shrink-0 border-r border-[#314236]/15 bg-[linear-gradient(180deg,#314236_0%,#3b4c3f_100%)] p-5 lg:block">
-      <Link href="/app" className="flex items-center gap-3 text-[#f7f4ed]">
-        <span className="flex size-10 items-center justify-center rounded-md border border-[#bfa57d]/40 bg-[#f0e4cf]/12 text-[#f0d9b0]">
-          <FileSignature size={19} />
-        </span>
-        <span>
-          <span className="block text-sm font-semibold">DogBreederDocs</span>
-          <span className="block text-xs text-[#bdc6bb]">Breeder workspace</span>
-        </span>
+      <Link href="/app" className="block">
+        <Image
+          src="/dog-breeder-docs-logo-cropped.png"
+          alt="Dog Breeder Docs Online"
+          width={220}
+          height={88}
+          priority
+          className="h-auto w-[190px] object-contain"
+        />
+        <span className="mt-2 block text-xs text-[#d3dbd0]">Breeder workspace</span>
       </Link>
       <nav className="mt-8 grid gap-1">
         {appNavItems.map((item) => (

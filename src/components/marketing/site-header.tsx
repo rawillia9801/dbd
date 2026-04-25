@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { FileSignature } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
 
 const nav = [
@@ -13,10 +13,14 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-[#cfc5b3] bg-[#f5f1e8]/88 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3 text-[#263128]">
-          <span className="flex size-9 items-center justify-center rounded-md border border-[#bca98e] bg-[#ece3d0] text-[#6f593c]">
-            <FileSignature size={18} />
-          </span>
-          <span className="font-semibold tracking-tight">DogBreederDocs.online</span>
+          <Image
+            src="/dog-breeder-docs-logo-cropped.png"
+            alt="Dog Breeder Docs Online"
+            width={210}
+            height={84}
+            priority
+            className="h-12 w-auto object-contain sm:h-14"
+          />
         </Link>
         <nav className="hidden items-center gap-7 md:flex">
           {nav.map((item) => (
