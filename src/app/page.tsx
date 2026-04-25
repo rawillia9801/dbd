@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -963,7 +963,7 @@ export default function DogBreederDocsPage() {
   );
 }
 
-function Benefit({ icon: Icon, title, text }) {
+function Benefit({ icon: Icon, title, text }: { icon: React.ElementType; title: string; text: string }) {
   return (
     <div className="flex gap-4 rounded-3xl border border-[#E5DED2] bg-white p-5 shadow-sm card-hover">
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E9F0E7] text-[#2F4F3E]">
@@ -977,7 +977,7 @@ function Benefit({ icon: Icon, title, text }) {
   );
 }
 
-function FooterColumn({ title, items }) {
+function FooterColumn({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
       <p className="mb-3 font-black text-[#1F2933]">{title}</p>
